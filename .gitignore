@@ -3,3 +3,5 @@ drafts/
 __pycache__/
 *.pyc
 .env
+site/findings.json
+site/meta.json
