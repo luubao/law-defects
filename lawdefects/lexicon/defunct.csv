@@ -1,0 +1,32 @@
+pattern;name;kind;ended;successor
+Interstate Commerce Commission;Interstate Commerce Commission;agency;1995;Surface Transportation Board
+Civil Aeronautics Board;Civil Aeronautics Board;agency;1985;Department of Transportation
+Immigration and Naturalization Service;Immigration and Naturalization Service;agency;2003;Department of Homeland Security
+Atomic Energy Commission;Atomic Energy Commission;agency;1975;Nuclear Regulatory Commission or Department of Energy
+Veterans(?:'|’)? Administration;Veterans' Administration;agency;1989;Department of Veterans Affairs
+General Accounting Office;General Accounting Office;agency;2004;Government Accountability Office
+Department of Health, Education,? and Welfare;Department of Health, Education, and Welfare;agency;1980;Department of Health and Human Services or Department of Education
+Federal Home Loan Bank Board;Federal Home Loan Bank Board;agency;1989;Federal Housing Finance Agency or Office of the Comptroller of the Currency
+Federal Savings and Loan Insurance Corporation;Federal Savings and Loan Insurance Corporation;agency;1989;Federal Deposit Insurance Corporation
+Office of Thrift Supervision;Office of Thrift Supervision;agency;2011;Office of the Comptroller of the Currency
+Resolution Trust Corporation;Resolution Trust Corporation;agency;1995;Federal Deposit Insurance Corporation
+Federal Power Commission;Federal Power Commission;agency;1977;Federal Energy Regulatory Commission
+(?:United States |U\.S\. )Customs Service;United States Customs Service;agency;2003;U.S. Customs and Border Protection
+Minerals Management Service;Minerals Management Service;agency;2011;Bureau of Ocean Energy Management, Bureau of Safety and Environmental Enforcement, or Office of Natural Resources Revenue
+United States Information Agency;United States Information Agency;agency;1999;Department of State
+Arms Control and Disarmament Agency;Arms Control and Disarmament Agency;agency;1999;Department of State
+Health Care Financing Administration;Health Care Financing Administration;agency;2001;Centers for Medicare & Medicaid Services
+Panama Canal Commission;Panama Canal Commission;agency;1999;
+Office of Technology Assessment;Office of Technology Assessment;agency;1995;
+Bureau of Mines;Bureau of Mines;agency;1996;
+(?:United States )?Civil Service Commission;Civil Service Commission;agency;1979;Office of Personnel Management or Merit Systems Protection Board
+Federal Aviation Agency;Federal Aviation Agency;agency;1967;Federal Aviation Administration
+Soviet Union;Soviet Union;country;1991;
+Union of Soviet Socialist Republics;Union of Soviet Socialist Republics;country;1991;
+Czechoslovakia;Czechoslovakia;country;1993;
+German Democratic Republic;German Democratic Republic;country;1990;
+telegraph(?:s|ic|ed)?;telegraph;technology;;
+telegrams?;telegram;technology;;
+telex;telex;technology;;
+microfiche;microfiche;technology;;
+magnetic tapes?;magnetic tape;technology;;
