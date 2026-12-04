@@ -32,6 +32,22 @@
       : "Congress amends the underlying Act; this title of the Code only restates it";
   }
 
+  function letter(f) {
+    var quote = "The text now reads:\n\n\"" + f.evidence + "\"\n\n";
+    if (f.corpus === "cfr") {
+      return "To: " + (f.agency ? titleCase(f.agency) : "[issuing agency]") + "\n\n" +
+        "Petition for rulemaking under 5 U.S.C. 553(e)\n\n" +
+        "I petition the agency to amend " + f.cite + ". " + f.explanation + "\n\n" + quote +
+        "Please correct this provision so the regulation matches current law.\n\n" +
+        "[Your name]\n[Your address]";
+    }
+    return "Dear [Representative or Senator],\n\n" +
+      "I am your constituent, and I am writing about a defect in " + f.cite + " (" + f.heading + "). " +
+      f.explanation + "\n\n" + quote +
+      "Please support a technical correction to fix this provision.\n\n" +
+      "Sincerely,\n[Your name]\n[Your address]";
+  }
+
   function filtered() {
     var q = $("q").value.trim().toLowerCase(), corpus = $("corpus").value, conf = $("conf").value;
     return all.filter(function (f) {
@@ -82,7 +98,7 @@
         '<p class="why">' + esc(f.explanation) + "</p>" +
         "<blockquote>" + esc(f.evidence) + "</blockquote>" +
         '<div class="route"><span><b>Fix route:</b> ' + esc(route(f)) + "</span>" +
-        '<button type="button" class="copy" data-id="' + f.id + '" title="Copy the command that drafts this fix">draft ' + f.id + "</button></div>" +
+        '<button type="button" class="copy" data-letter="' + f.id + '">Write to get this fixed</button></div>' +
         "</article>";
     }).join("");
     if (rows.length > shown) {
@@ -111,10 +127,28 @@
     if (e.target.id === "more") { shown += PAGE; renderList(); return; }
     var c = e.target.closest(".copy");
     if (!c) return;
-    var cmd = "python -m lawdefects.draft " + c.dataset.id;
-    var done = function (t) { c.textContent = t; setTimeout(function () { c.textContent = "draft " + c.dataset.id; }, 1600); };
-    try { navigator.clipboard.writeText(cmd).then(function () { done("copied"); }, function () { done(cmd); }); }
-    catch (err) { done(cmd); }
+    if (c.dataset.letter) {
+      var card = c.closest(".finding"), open = card.querySelector(".letter");
+      if (open) { open.remove(); return; }
+      var f = all.filter(function (x) { return x.id === c.dataset.letter; })[0];
+      var box = document.createElement("div");
+      box.className = "letter";
+      var ta = document.createElement("textarea");
+      ta.readOnly = true;
+      ta.id = "letter-" + f.id;
+      ta.setAttribute("aria-label", "Letter about " + f.cite);
+      ta.value = letter(f);
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "copy"; btn.dataset.copy = "1"; btn.textContent = "Copy letter";
+      box.appendChild(ta); box.appendChild(btn);
+      card.appendChild(box);
+      return;
+    }
+    var text = c.parentNode.querySelector("textarea");
+    var done = function (t) { c.textContent = t; setTimeout(function () { c.textContent = "Copy letter"; }, 1800); };
+    var manual = function () { text.focus(); text.select(); done("Selected. Press Ctrl+C to copy"); };
+    try { navigator.clipboard.writeText(text.value).then(function () { done("Copied"); }, manual); }
+    catch (err) { manual(); }
   });
   ["q", "corpus", "conf"].forEach(function (id) {
     $(id).addEventListener("input", function () { shown = PAGE; renderList(); });
@@ -130,6 +164,20 @@
     $("lede").innerHTML = "A scan of <b>" + fmt(m.usc) + "</b> US Code sections and <b>" + fmt(m.cfr) +
       "</b> federal regulation provisions on " + esc(m.scanned) + " found <b>" + fmt(all.length) +
       "</b> defects that can be checked against the text: citations to repealed law, agencies that no longer exist, lapsed funding and similar.";
+    var words = m.usc_words + m.cfr_words, hours = words / 250 / 60;
+    var facts = [
+      [(words / 1e6).toFixed(1) + " million", "words of operative text in the US Code and federal regulations"],
+      [fmt(Math.round(hours)) + " hours", "to read it once, or " + (hours / 2000).toFixed(1) + " years of full-time work"],
+      [fmt(m.long_sentences), "sentences of 200 words or more in the US Code"],
+      [fmt(m.longest_sentence.words) + " words", "in the longest sentence found, in " + m.longest_sentence.cite]
+    ];
+    $("facts").innerHTML = facts.map(function (x) {
+      return '<div class="fact"><strong>' + esc(x[0]) + "</strong><span>" + esc(x[1]) + "</span></div>";
+    }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll("#rules .n[data-n]"), function (el) {
+      el.textContent = fmt(m.defects[el.dataset.n] || 0) + " findings";
+    });
+    $("rule-long").textContent = (words / 1e6).toFixed(0) + " million words";
     renderBars();
     setDefect(location.hash.slice(1));
   }).catch(function () {

@@ -89,6 +89,21 @@ blockquote { margin: 0; padding-left: 12px; border-left: 2px solid var(--line); 
 .copy:hover { border-color: var(--accent); color: var(--accent); }
 .more { align-self: center; margin-top: 8px; padding: 9px 18px; background: var(--accent); color: var(--surface); border: 0; border-radius: 4px; cursor: pointer; font-weight: 500; }
 .empty { padding: 24px; text-align: center; color: var(--muted); background: var(--surface); border: 1px dashed var(--line); border-radius: 4px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; }
+.fact strong { display: block; font: 600 26px/1.15 var(--font-ui); font-variant-numeric: tabular-nums; }
+.fact span { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; }
+.note { font-size: 13px; color: var(--muted); margin-top: 10px; max-width: 70ch; }
+.rules { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; counter-reset: rule; }
+.rules li { counter-increment: rule; display: grid; grid-template-columns: 28px 1fr auto; gap: 4px 12px; align-items: baseline; padding: 11px 16px; border-top: 1px solid var(--line); }
+.rules li:first-child { border-top: 0; }
+.rules li::before { content: counter(rule); font: 500 13px/1 var(--font-mono); color: var(--muted); }
+.rules b { font-weight: 600; }
+.rules .because { grid-column: 2 / -1; font-size: 14px; color: var(--muted); max-width: 72ch; }
+.rules .n { font: 400 13px/1 var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.letter { display: flex; flex-direction: column; gap: 6px; }
+.letter textarea { width: 100%; min-height: 190px; padding: 10px; font: 400 13px/1.5 var(--font-mono); background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; resize: vertical; }
+.letter .copy { align-self: flex-start; }
 footer { font-size: 13px; color: var(--muted); max-width: 70ch; }
 @media (max-width: 520px) {
   .bar-row { grid-template-columns: 1fr 56px; }
@@ -103,11 +118,35 @@ footer { font-size: 13px; color: var(--muted); max-width: 70ch; }
     <p class="lede" id="lede">Loading the scan…</p>
   </header>
 
+  <section aria-labelledby="size-h">
+    <h2 id="size-h">How much federal law there is</h2>
+    <div class="facts" id="facts">
+      <div class="fact"><strong>…</strong><span>words of operative text</span></div>
+    </div>
+    <p class="note">Statutes and regulations only, counted from the text in force. State codes, city codes and court decisions are not included. Reading time assumes 250 words a minute.</p>
+  </section>
+
   <section class="summary" aria-labelledby="sum-h">
     <h2 id="sum-h">Findings by defect</h2>
     <div class="legend"><span><i style="background:var(--usc)"></i>US Code</span><span><i style="background:var(--cfr)"></i>Federal regulations (CFR)</span></div>
     <div id="bars"></div>
     <p class="hint">Select a row to show only that defect. Select it again to clear.</p>
+  </section>
+
+  <section aria-labelledby="rules-h">
+    <h2 id="rules-h">Nine rules for writing law that does not rot</h2>
+    <ol class="rules" id="rules">
+      <li><b>Check every citation before the vote.</b><span class="n" data-n="dead-reference"></span><span class="because">Provisions cite sections that are repealed, omitted, moved or absent. A citation that fails the check is a bug.</span></li>
+      <li><b>When you repeal, fix everything that points there.</b><span class="n"></span><span class="because">Most dead citations come from a later repeal. Every repeal needs conforming amendments for each provision that cites the old section.</span></li>
+      <li><b>Assign duties to a function, and add “or its successor”.</b><span class="n" data-n="defunct-agency"></span><span class="because">Provisions still give powers to agencies that ended decades ago. Successor language survives a reorganization.</span></li>
+      <li><b>Never write a bare dollar amount.</b><span class="n" data-n="stale-dollar-amount"></span><span class="because">Small fines sit unchanged for 35 years or more. Tie every fine, fee and threshold to an inflation adjustment.</span></li>
+      <li><b>Make temporary things expire in the text.</b><span class="n" data-n="expired-authorization"></span><span class="because">Sections authorize funding only for fiscal years that have ended. Write a sunset that removes the text when it lapses.</span></li>
+      <li><b>Keep one-time duties out of the permanent code.</b><span class="n" data-n="spent-deadline"></span><span class="because">Reports and actions due more than ten years ago are still on the books. Put them in the bill's transition section.</span></li>
+      <li><b>Describe the function, not the device.</b><span class="n" data-n="obsolete-technology"></span><span class="because">Telegraph, telex, microfiche. Write “written notice” or “electronic record”.</span></li>
+      <li><b>Pass a corrections bill every year.</b><span class="n" data-n="codifier-flagged-error"></span><span class="because">The Code's editors footnote errors in enacted text but may not correct them. An annual bill drafted from those footnotes would clear them.</span></li>
+      <li><b>Write sentences a person can read, and remove as much as you add.</b><span class="n" id="rule-long"></span><span class="because">Nobody can follow law they cannot read. Keep one rule to one sentence, and pair each new enactment with the removal of dead text.</span></li>
+    </ol>
+    <p class="note">Each count is the number of findings of that kind in this scan. The rules apply to state legislatures and city councils as much as to Congress.</p>
   </section>
 
   <section aria-labelledby="list-h">
